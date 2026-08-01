@@ -1,25 +1,24 @@
 # Smart Expense Tracker API
-
 A REST API for tracking daily expenses with category filtering and summary calculations. Built with Node.js and Express.js, this API provides a simple way to manage personal expenses with proper validation and error handling.
 
 ## Features
 
-- **Add Expenses**: Create new expense records with title, amount, category, and date
-- **View All Expenses**: Retrieve all expenses or filter by category
-- **Expense Summary**: Calculate total expenses and breakdown by category
-- **Delete Expenses**: Remove expense records by ID
-- **Validation**: Comprehensive input validation with meaningful error messages
-- **Swagger Documentation**: Interactive API documentation
-- **Testing**: Full test coverage with Jest and Supertest
+-Add Expenses: Create new expense records with title, amount, category, and date
+-View All Expenses: Retrieve all expenses or filter by category
+-Expense Summary: Calculate total expenses and breakdown by category
+-Delete Expenses: Remove expense records by ID
+-Validation: Comprehensive input validation with meaningful error messages
+-Swagger Documentation: Interactive API documentation
+-Testing: Full test coverage with Jest and Supertest
 
 ## Tech Stack
 
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Data Storage**: Local JSON file
-- **Documentation**: Swagger/OpenAPI (swagger-ui-express, yamljs)
-- **Testing**: Jest, Supertest
-- **Module System**: ES Modules
+-Runtime: Node.js
+-Framework: Express.js
+-Data Storage: Local JSON file
+-Documentation: Swagger/OpenAPI (swagger-ui-express, yamljs)
+-Testing: Jest, Supertest
+-Module System: ES Modules
 
 ## Installation
 

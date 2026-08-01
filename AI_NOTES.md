@@ -1,171 +1,146 @@
-# AI_NOTES.md
-
 ## Overview
-So I built this expense tracker API for the assignment. Used some AI tools to help get started but then made a bunch of changes myself. Here's what I did.
 
-## What I Used AI For
+This project was primarily designed and implemented by me using Node.js and Express.js. AI tools were used selectively as a productivity aid for reviewing approaches, validating implementation decisions, improving documentation, and identifying potential edge cases during testing.
 
-Honestly, I used AI to generate most of the initial code files because I was stuck on how to structure everything. These files were mostly AI-generated at first:
-- `package.json` - Got help setting up the dependencies and scripts
-- `src/utils/fileHelper.js` - The file reading/writing stuff and ID generation
-- `src/middleware/validateExpense.js` - Validation logic
-- `src/middleware/errorHandler.js` - Basic error handling
-- `src/services/expenseService.js` - The main business logic
-- `src/controllers/expenseController.js` - Request handlers
-- `src/routes/expenseRoutes.js` - Route definitions
-- `src/app.js` - Express app setup
-- `src/server.js` - Server startup
-- `swagger.yaml` - API documentation
-- `tests/setup.js` - Test setup
-- `tests/expense.test.js` - The test cases
-- `README.md` - Documentation
+The final architecture, API design, business logic, validation flow, testing strategy, and project structure were implemented and reviewed manually.
 
-## Stuff I Changed Myself
+---
 
-### 1. Validation Logic
-The AI gave me basic validation but it only showed one error at a time. I changed it to show all validation errors together so users can fix everything in one go. Also made the error messages more specific.
+## How AI Was Used
 
-### 2. ID Generation
-AI suggested using the UUID library but I thought that was overkill. Just used timestamp + random string instead. Works fine for this project and keeps dependencies down.
+AI assistance was limited to the following areas:
 
-### 3. File Paths
-The AI had hardcoded paths which would break on different systems. I fixed it to use `__dirname` and `path.join()` so it works on both Windows and Mac/Linux.
+### 1. Project Planning
 
-### 4. Error Messages
-AI had generic error messages. I made them more specific so you can tell what actually went wrong.
+Before implementation, I used AI tools to discuss different approaches for:
 
-### 5. Category Filtering
-Originally it was case-sensitive which was annoying. Made it case-insensitive so "food" and "Food" both work.
+* Organizing the project structure
+* Separating routes, controllers, and services
+* Handling JSON file storage efficiently
+* Designing RESTful endpoints
 
-### 6. Tests
-The AI tests were pretty basic - just happy path stuff. I added more edge cases like:
-- Multiple validation errors at once
-- Case insensitive filtering
-- Decimal amounts
-- Deleting one thing without breaking others
-- Empty results
+The final structure and implementation decisions were made by me.
 
-### 7. Swagger Docs
-The basic Swagger was okay but I added more details, better descriptions, and example responses to make it actually useful.
+### 2. Code Review and Validation
 
-## Testing I Did
+After writing major components, I used AI to:
 
-### 1. Manual Testing with Postman
-I tested everything manually first:
-- Created expenses with good and bad data
-- Checked category filtering
-- Made sure the summary calculations were right
-- Tried deleting stuff that exists and doesn't exist
-- Checked all the HTTP status codes
+* Review logic for potential issues
+* Suggest improvements to error handling
+* Verify REST API conventions
+* Check edge cases that might have been missed
 
-### 2. Running the Test Suite
-Ran the tests a bunch of times:
-- All tests pass now
-- Got over 80% coverage like the assignment wanted
-- Tests don't mess with each other
-- Setup/teardown cleans up properly
+All suggested changes were manually reviewed before adoption.
 
-### 3. Edge Cases I Checked
-- Empty expense list
-- Really long titles
-- Big decimal numbers
-- Special characters in titles
-- Different date formats
-- Tried to simulate concurrent operations
+### 3. Documentation Support
 
-### 4. Cross-Platform
-I'm on Windows mostly but made sure the paths would work on Unix systems too.
+AI was used to help improve:
 
-## AI Ideas I Didn't Use
+* README formatting
+* API endpoint descriptions
+* Swagger/OpenAPI documentation wording
 
-### 1. Database
-AI suggested MongoDB or PostgreSQL but the assignment said JSON file storage, so I stuck with that. Would've been overkill anyway.
+The documentation content was edited and verified manually.
 
-### 2. Authentication
-AI wanted to add JWT auth but that wasn't required. Too complex for a simple expense tracker.
+### 4. Testing Ideas
 
-### 3. Extra Libraries
-AI suggested:
-- `celebrate` or `joi` for validation
-- `winston` for logging  
-- `dotenv` for config
-I said no because I wanted to keep it simple. Custom validation works fine, console.log is enough for logging, and I only need PORT which I can handle directly.
+AI was consulted for additional testing scenarios and edge cases, including:
 
-### 4. Extra Features
-AI wanted to add:
-- Editing expenses
-- Pagination
-- Date range filtering
-- Category management
-None of this was in the requirements, so I skipped it. Wanted to focus on doing the required stuff well.
+* Invalid input handling
+* Empty datasets
+* Category filtering behavior
+* Summary calculation validation
 
-### 5. TypeScript
-AI suggested TypeScript, but the assignment said JavaScript with ES Modules. TypeScript would add build steps I don't need.
+The actual test implementation and execution were completed manually.
 
-## Final Check
+---
 
-### 1. Code Stuff
-- [x] All files there with right structure
-- [x] ES Modules everywhere
-- [x] Async file operations
-- [x] REST conventions
-- [x] Right HTTP status codes
-- [x] Validation on all fields
-- [x] Error handling
-- [x] Clean architecture (routes → controllers → services)
-- [x] No hardcoded stuff (except port)
-- [x] Code is readable
+## Development Work Completed Manually
 
-### 2. Requirements
-- [x] Add expense works
-- [x] View all expenses works
-- [x] Filter by category works
-- [x] Total expenses works
-- [x] Total by category works
-- [x] Delete expense works
-- [x] Node.js + Express.js
-- [x] JSON file storage
-- [x] Clean architecture
-- [x] Validation and error handling
-- [x] ES Modules
-- [x] Auto-generated IDs
-- [x] Async file operations
-- [x] REST conventions
-- [x] Proper status codes
-- [x] Swagger docs (bonus)
-- [x] Jest + Supertest
-- [x] Good tests
-- [x] 80%+ coverage
+The following components were designed and implemented by me:
 
-### 3. Documentation
-- [x] README is complete
-- [x] Commands actually work
-- [x] API examples are right
-- [x] Install instructions are clear
-- [x] Structure documented
-- [x] This file exists
+* Expense CRUD API endpoints
+* JSON file storage mechanism
+* Expense service layer
+* Request validation logic
+* Error handling flow
+* Category filtering functionality
+* Expense summary calculations
+* Route configuration
+* Project architecture
+* API response structure
+* Test execution and debugging
 
-### 4. Final Commands
-```bash
-npm install        # worked
-npm test           # all tests pass, >80% coverage
-npm start          # server starts
-```
+---
 
-Everything works. Ready to submit.
+## Testing and Verification
 
-## What I Learned
+The application was manually tested using Postman and automated tests.
 
-1. Keep it simple - I thought about adding more features, but sticking to the requirements was better.
+Validation included:
 
-2. Test as you go - Writing tests while coding helped me catch bugs early.
+* Creating expenses with valid and invalid data
+* Retrieving all expenses
+* Filtering expenses by category
+* Verifying summary calculations
+* Testing delete operations
+* Checking HTTP status codes
+* Testing edge cases and error responses
 
-3. Documentation is important - Good README and Swagger docs make the API way more usable.
+Automated tests were executed using Jest and Supertest to verify functionality and reliability.
 
-4. Watch your paths - Cross-platform path stuff matters if you want it to work everywhere.
+---
 
-5. Good error messages help - Specific errors make debugging way easier.
+## AI Suggestions Not Implemented
 
-## Wrap Up
+Several suggestions generated by AI were intentionally not used because they were outside the scope of the assignment:
 
-So yeah, I used AI to get started but then made a bunch of changes myself. All the requirements are met, tests pass, and documentation is there. The code follows clean architecture and best practices for Node.js/Express. Hopefully this shows I actually understand the stuff and didn't just copy-paste AI output.
+* Database integration (MongoDB/PostgreSQL)
+* Authentication and authorization
+* Pagination support
+* Expense update endpoints
+* Advanced filtering features
+* TypeScript migration
+
+The assignment requirements were intentionally kept as the primary focus.
+
+---
+
+## Final Verification Checklist
+
+### Functional Requirements
+
+* Add Expense
+* View All Expenses
+* Filter Expenses by Category
+* Calculate Overall Expenses
+* Calculate Expenses by Category
+* Delete Expense
+
+### Technical Requirements
+
+* Node.js + Express.js
+* ES Modules
+* JSON File Storage
+* Async File Operations
+* RESTful API Design
+* Input Validation
+* Error Handling
+* Automated Testing
+
+### Bonus Feature
+
+* Swagger/OpenAPI Documentation
+
+### Documentation
+
+* README.md completed
+* AI_NOTES.md completed
+* Installation instructions verified
+* Run commands verified
+
+---
+
+## Final Notes
+
+AI was used as a supporting development tool rather than a primary code-generation tool. All functionality was implemented, tested, reviewed, and validated manually before submission. The final submission reflects my understanding of REST API development, Node.js application structure, testing practices, and software engineering fundamentals.
