@@ -1,0 +1,154 @@
+openapi: 3.0.0
+info:
+  title: Smart Expense Tracker API
+  description: A REST API for tracking expenses with category filtering and summary calculations
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Development server
+
+paths:
+  /api/expenses:
+    post:
+      summary: Add a new expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - amount
+                - category
+                - date
+              properties:
+                title:
+                  type: string
+                  minLength: 3
+                  description: Title of the expense
+                amount:
+                  type: number
+                  minimum: 0.01
+                  description: Amount of the expense
+                category:
+                  type: string
+                  description: Category of the expense
+                date:
+                  type: string
+                  format: date
+                  description: Date of the expense (ISO format)
+      responses:
+        '201':
+          description: Expense created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expense'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+    get:
+      summary: Get all expenses
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter expenses by category
+      responses:
+        '200':
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Expense'
+        '500':
+          description: Internal server error
+
+  /api/expenses/summary:
+    get:
+      summary: Get expense summary
+      responses:
+        '200':
+          description: Expense summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '500':
+          description: Internal server error
+
+  /api/expenses/{id}:
+    delete:
+      summary: Delete an expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Expense ID
+      responses:
+        '204':
+          description: Expense deleted successfully
+        '404':
+          description: Expense not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    Expense:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique expense ID
+        title:
+          type: string
+          description: Title of the expense
+        amount:
+          type: number
+          description: Amount of the expense
+        category:
+          type: string
+          description: Category of the expense
+        date:
+          type: string
+          format: date
+          description: Date of the expense
+    Summary:
+      type: object
+      properties:
+        total:
+          type: number
+          description: Total amount of all expenses
+        byCategory:
+          type: object
+          additionalProperties:
+            type: number
+          description: Total amount grouped by category
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+        details:
+          type: array
+          items:
+            type: string
+          description: Detailed error messages
